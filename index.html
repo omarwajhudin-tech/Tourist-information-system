@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kenya Coast — Coastal Attractions & Vacations</title>
+  <meta name="description" content="Kenya's coastal attractions: beaches, marine parks, culture, and vacation packages.">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --teal:#0ea5a3; --sand:#f7e7d0; --deep:#023047; --muted:#6b7280;
+      --card-bg: rgba(255,255,255,0.9);
+      --glass: rgba(255,255,255,0.65);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:Montserrat, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; margin:0; color:#083344; background:linear-gradient(180deg,#e8f6f6 0%, #ffffff 60%)}
+    header{background:linear-gradient(90deg, rgba(2,48,71,0.95), rgba(14,165,163,0.95)); color:white; padding:18px 24px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:100; box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+    .brand{display:flex; align-items:center; gap:14px}
+    .logo{width:50px;height:50px;border-radius:10px;background:url('img/mandabay.jpg') center/cover no-repeat; box-shadow:0 4px 14px rgba(2,48,71,0.3)}
+    .brand h1{font-family:'Playfair Display', serif; margin:0; font-size:20px}
+    .brand p{margin:0;font-size:12px;opacity:0.95}
+    nav a{color:rgba(255,255,255,0.95); text-decoration:none; margin-left:18px; font-weight:600; transition:opacity 0.3s}
+    nav a:hover{opacity:0.8}
+    nav a:focus{outline:2px solid var(--sand); border-radius:4px; padding:4px 8px}
+
+    .hero{position:relative; padding:72px 24px 48px; display:flex; align-items:center; gap:28px; color:white}
+    .hero .bg{position:absolute; inset:0; background-image:url('img/mandabay.jpg'); background-size:cover; background-position:center; filter:brightness(0.55) contrast(1.05); z-index:0}
+    .hero .content{position:relative; z-index:1; max-width:960px; margin:auto; text-align:center}
+    .hero h2{font-family:'Playfair Display', serif; font-size:42px; margin:0 0 12px}
+    .hero p.lead{max-width:880px;margin:0 auto 18px; font-size:18px; color:var(--sand)}
+    .cta-row{display:flex;gap:12px;justify-content:center; margin-top:12px; flex-wrap:wrap}
+    .btn{background:var(--sand); color:var(--deep); padding:14px 24px; border-radius:8px; text-decoration:none; font-weight:700; display:inline-block; border:none; cursor:pointer; transition:all 0.3s ease; min-width:180px; text-align:center}
+    .btn:hover{transform:translateY(-2px); box-shadow:0 6px 20px rgba(2,48,71,0.2)}
+    .btn:active{transform:translateY(0)}
+    .btn.secondary{background:transparent; border:2px solid rgba(255,255,255,0.25); color:white; min-width:auto}
+    .btn.secondary:hover{background:rgba(255,255,255,0.15); border-color:rgba(255,255,255,0.4)}
+
+    .contact .btn{min-width:200px; padding:12px 20px; font-size:16px}
+
+    @media (max-width:600px){
+      .btn{padding:12px 16px; min-width:140px; font-size:14px}
+      .contact{flex-direction:column; gap:8px}
+      .contact .btn{width:100%; min-width:auto}
+      .cta-row{gap:8px}
+    }
+
+    main{max-width:1100px;margin:28px auto;padding:0 18px}
+    .intro{background:var(--card-bg); border-radius:12px; padding:18px; box-shadow:0 6px 20px rgba(2,48,71,0.06)}
+    .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; margin-top:18px}
+
+    .card{background:var(--glass); border-radius:12px; overflow:hidden; box-shadow:0 8px 28px rgba(2,48,71,0.06); display:flex; flex-direction:column; transition:all 0.3s ease; cursor:pointer}
+    .card:hover{transform:translateY(-6px); box-shadow:0 14px 40px rgba(14,165,163,0.15)}
+    .card:focus-within{outline:2px solid var(--teal); outline-offset:4px}
+    .card img{width:100%; height:180px; object-fit:cover; transition:transform 0.3s ease}
+    .card:hover img{transform:scale(1.05)}
+    .card .body{padding:14px; flex:1; display:flex; flex-direction:column}
+    .card h3{margin:0 0 6px; font-size:18px}
+    .muted{color:var(--muted); font-size:14px}
+    .price{margin-top:auto; display:flex; justify-content:space-between; align-items:center; padding-top:12px}
+    .price .pfrom{font-weight:700; color:var(--deep)}
+
+    .contact{display:flex; gap:12px; align-items:center; justify-content:center; margin:26px 0; flex-wrap:wrap}
+
+    footer{background:#022f36;color:#dff8f7;padding:20px 18px;border-top:4px solid rgba(255,255,255,0.06); text-align:center}
+    footer p{margin:6px 0}
+
+    .region-nav{display:flex; gap:12px; justify-content:center; margin:24px 0; flex-wrap:wrap}
+    .region-nav a{padding:8px 16px; background:var(--teal); color:white; border-radius:20px; text-decoration:none; font-weight:600; transition:all 0.3s}
+    .region-nav a:hover{background:#0d8786; transform:scale(1.05)}
+    .region-nav a:focus{outline:2px solid var(--deep); outline-offset:2px}
+
+    @media (min-width:900px){ .hero{padding:96px 24px} .hero h2{font-size:56px} }
+    @media (max-width:768px){
+      header{flex-wrap:wrap; gap:12px}
+      nav{width:100%; margin-top:12px; display:flex; gap:12px; justify-content:center}
+      nav a{margin-left:0}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h1>Kenya Coast</h1>
+        <p>Coastal escapes • Marine parks • Cultural heritage</p>
+      </div>
+    </div>
+    <nav>
+      <a href="#attractions">Attractions</a>
+      <a href="#contact">Contact</a>
+      <a href="#info">About</a>
+    </nav>
+  </header>
+
+  <section class="hero" role="banner" aria-label="Kenya Coast hero">
+    <div class="bg" aria-hidden="true"></div>
+    <div class="content">
+      <h2>Discover Kenya's Coastal Treasures</h2>
+      <p class="lead">White-sand beaches, coral reefs, historic towns, and vibrant Swahili culture — experience the best of Kenya's Indian Ocean coastline with curated attractions and sample vacation prices to help you plan.</p>
+      <div class="cta-row">
+        <!-- <a class="btn" href="tel:+254728802945">Call Now: +254 728802945</a> -->
+         <style>
+            .call-btn {
+               display: inline-block;
+               padding: 15px 18px;
+               border-radius: 8px;
+               border: 1px solid #ccc;
+               text-decoration: none;
+               font-family: Arial, sans-serif;
+               font-weight: 600;
+               color: black;
+               background-color: white;
+               transition: 0.25s ease-in-out;
+             }
+
+            .call-btn:hover {
+               background: linear-gradient(45deg, #34a853, #0f7a32);
+               color: #fff;
+               border-color: transparent;
+             }
+        </style>
+
+        <a href="tel:+254700000000" class="call-btn">
+               Call Now: +254 728802945
+        </a>
+
+        <style>
+           .gmail-btn {
+             display: inline-block;
+             padding: 15px 18px;
+             border-radius: 8px;
+             border: 1px solid #ccc;
+             text-decoration: none;
+             font-family: Arial, sans-serif;
+             font-weight: 600;
+             color:   white;
+             transition: 0.25s ease-in-out;
+          }
+
+          .gmail-btn:hover {
+              background: wheat;
+              color: black;
+              border-color: transparent;
+          }
+        </style>
+
+     <a
+       class="gmail-btn"
+       href="https://mail.google.com/mail/?view=cm&fs=1&to=you@example.com&su=Hello%20there&body=Hi,"
+       target="_blank"
+       rel="noopener noreferrer"
+      >
+          EMAIL US
+     </a>
+
+
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="intro" id="info">
+      <strong>Short Introduction:</strong>
+      <p class="muted">The Kenyan coast stretches from Lamu in the north to Mombasa and Diani in the south, offering beaches, marine reserves, island culture and unforgettable snorkeling and diving experiences. Below are top attractions with descriptions and indicative prices to help you plan your coastal holiday.</p>
+    </section>
+
+    <section id="attractions">
+    <h2 style="color:#023047; margin-top:36px; padding-bottom:12px; border-bottom:3px solid #0ea5a3;"> Mombasa Region</h2>
+    <section id="mombasa">
+      <div class="grid" style="margin-top:16px">
+
+        <article class="card">
+          <img src="/img/fortjesus.jpg" alt="Fort Jesus, Mombasa">
+          <div class="body">
+            <h3>Fort Jesus</h3>
+            <p class="muted">Built 1593–1596 by the Portuguese; UNESCO World Heritage site overlooking the ocean. One of the most outstanding examples of 16th-century Portuguese military fortification.</p>
+            <div class="price">
+              <span class="pfrom">From KES 1,200 / person</span>
+              <span class="muted">(guided tour)</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="/img/haller park.jpg" alt="Haller Park wildlife sanctuary">
+          <div class="body">
+            <h3>Haller Park</h3>
+            <p class="muted">Nature sanctuary with giraffes, hippos, monkeys & butterfly center. Reclaimed quarry transformed into a thriving eco-park with diverse wildlife.</p>
+            <div class="price">
+              <span class="pfrom">From KES 1,400 / non-residents</span>
+              <span class="muted">(day entry)</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="/img/marinepark.jpg" alt="Mombasa Marine National Park">
+          <div class="body">
+            <h3>Mombasa Marine National Park</h3>
+            <p class="muted">Coral reefs, snorkeling, sea turtles & boat rides. Top destination for marine conservation and underwater exploration.</p>
+            <div class="price">
+              <span class="pfrom">From KES 4,000 / person</span>
+              <span class="muted">(snorkel trip)</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="/img/oldtown.jpg" alt="Old Town Mombasa">
+          <div class="body">
+            <h3>Old Town Mombasa</h3>
+            <p class="muted">Swahili-Arab architecture, narrow winding streets, and heritage sites. Experience centuries of coastal history in one enchanting neighborhood.</p>
+            <div class="price">
+              <span class="pfrom">Free Admission</span>
+              <span class="muted">(self-guided)</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="/img/mapembeni.jpg" alt="Mombasa Tusks">
+          <div class="body">
+            <h3>Mombasa Tusks</h3>
+            <p class="muted">Iconic landmark along Moi Avenue since 1952. Monumental symbol of Mombasa welcoming visitors to this historic coastal city.</p>
+            <div class="price">
+              <span class="pfrom">Free Admission</span>
+              <span class="muted">(photo spot)</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- LAMU REGION -->
+    <h2 style="color:#023047; margin-top:36px; padding-bottom:12px; border-bottom:3px solid #0ea5a3;"> Lamu Region</h2>
+    <section id="lamu">
+      <div class="grid" style="margin-top:16px">
+
+        <article class="card">
+          <img src="/img/lamu.jpg" alt="Lamu Old Town">
+          <div class="body">
+            <h3>Lamu Old Town</h3>
+            <p class="muted">Oldest Swahili settlement in East Africa; UNESCO World Heritage site. Narrow lanes, traditional architecture, and living cultural heritage.</p>
+            <div class="price">
+              <span class="pfrom">Free Admission</span>
+              <span class="muted">(museums ~KES 500)</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="/img/shella.jpg" alt="Shela Village beach">
+          <div class="body">
+            <h3>Shela Village</h3>
+            <p class="muted">Calm, beautiful beaches and pristine sand dunes. Sleepy yet sophisticated; one of the most relaxing destinations on the Kenyan coast.</p>
+            <div class="price">
+              <span class="pfrom">From KES 1,000 / person</span>
+              <span class="muted">(personal guide)</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="/img/takwaruines.jpg" alt="Takwa Ruins">
+          <div class="body">
+            <h3>Takwa Ruins</h3>
+            <p class="muted">16th-century ruins on Manda Island. Remains of a thriving Swahili town before abandonment; explore ancient mosques and palace remains.</p>
+            <div class="price">
+              <span class="pfrom">From KES 5,000 / person</span>
+              <span class="muted">(boat + guide)</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="/img/mandabay.jpg" alt="Manda Bay">
+          <div class="body">
+            <h3>Manda Bay</h3>
+            <p class="muted">Luxury beach resort area with pristine waters and exclusive accommodations. Premium destination for discerning travelers.</p>
+            <div class="price">
+              <span class="pfrom">From $300 / night</span>
+              <span class="muted">(resort stay)</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="/img/lamufort.jpg" alt="Lamu Fort">
+          <div class="body">
+            <h3>Lamu Fort</h3>
+            <p class="muted">Built 1813–1821 by Omanis to protect coastal interests. Now a museum showcasing East African maritime history and culture.</p>
+            <div class="price">
+              <span class="pfrom">From KES 500 / person</span>
+              <span class="muted">(museum entry)</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- KILIFI REGION -->
+    <h2 style="color:#023047; margin-top:36px; padding-bottom:12px; border-bottom:3px solid #0ea5a3;"> Kilifi Region</h2>
+    <section id="kilifi">
+      <div class="grid" style="margin-top:16px">
+
+        <article class="card">
+          <img src="/img/kilifi creek.jpg" alt="Kilifi Creek">
+          <div class="body">
+            <h3>Kilifi Creek</h3>
+            <p class="muted">Scenic waterway ideal for boat cruises, water sports, and sunset views. Popular for dolphin watching and marine exploration.</p>
+            <div class="price">
+              <span class="pfrom">From KES 2,000 / person</span>
+              <span class="muted">(boat trip)</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="/img/bofa beach.jpg" alt="Bofa Beach">
+          <div class="body">
+            <h3>Bofa Beach</h3>
+            <p class="muted">Pristine sandy beach with excellent water sports facilities and resort accommodations. Family-friendly coastal destination.</p>
+            <div class="price">
+              <span class="pfrom">From KES 1,500 / person</span>
+              <span class="muted">(day visit)</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="/img/watamu marine park.jpg" alt="Watamu Marine Park">
+          <div class="body">
+            <h3>Watamu Marine National Park</h3>
+            <p class="muted">Protected coral reefs and abundant marine life. Top spot for snorkeling, diving, and glass-bottom boat tours.</p>
+            <div class="price">
+              <span class="pfrom">From KES 4,000 / person</span>
+              <span class="muted">(snorkel tour)</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- KWALE REGION -->
+    <h2 style="color:#023047; margin-top:36px; padding-bottom:12px; border-bottom:3px solid #0ea5a3;"> Kwale Region</h2>
+    <section id="kwale">
+      <div class="grid" style="margin-top:16px">
+
+        <article class="card">
+          <img src="/img/diani.jpg" alt="Diani Beach">
+          <div class="body">
+            <h3>Diani Beach, Ukunda</h3>
+            <p class="muted">Pristine white sands and turquoise waters. Ideal for sunbathing, kitesurfing, and romantic sunset walks with world-class resorts.</p>
+            <div class="price">
+              <span class="pfrom">From KES 6,500 / person</span>
+              <span class="muted">(day package)</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="/img/shimba hills.jpg" alt="Shimba Hills">
+          <div class="body">
+            <h3>Shimba Hills National Reserve</h3>
+            <p class="muted">Forest reserve with rare sable antelope, coastal forest, and scenic views. Wildlife sanctuary with hiking trails and nature walks.</p>
+            <div class="price">
+              <span class="pfrom">From KES 1,500 / non-residents</span>
+              <span class="muted">(entry fee)</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="/img/kisite mpunguti.jpg" alt="Kisite-Mpunguti Marine Park">
+          <div class="body">
+            <h3>Kisite-Mpunguti Marine Park</h3>
+            <p class="muted">Top destination for dolphin watching and snorkeling with crystal-clear waters. Day trips include marine conservation briefings.</p>
+            <div class="price">
+              <span class="pfrom">From KES 5,000 / person</span>
+              <span class="muted">(full-day boat)</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="/img/elephant sanctuary.jpg" alt="Mwaluganje Elephant Sanctuary">
+          <div class="body">
+            <h3>Mwaluganje Elephant Sanctuary</h3>
+            <p class="muted">Community-run sanctuary protecting African elephants and local wildlife. Educational tours and conservation-focused experiences.</p>
+            <div class="price">
+              <span class="pfrom">From KES 1,000 / person</span>
+              <span class="muted">(guided tour)</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+    </section>
+
+    <section class="contact" id="contact" aria-label="Contact information">
+      <a class="btn" href="tel:+254728802945">📞 Call +254 728802945</a>
+      <a class="btn" href="mailto:omarwajhudin@gmail.com">📧 Email omarwajhudin@gmail.com</a>
+      <a class="btn secondary" href="https://wa.me/254728802945" target="_blank">💬 WhatsApp</a>
+    </section>
+
+    <div class="region-nav" style="margin:32px 0 0 0">
+      <a href="#mombasa">🏝 Mombasa</a>
+      <a href="#lamu">🕌 Lamu</a>
+      <a href="#kilifi">🏖 Kilifi</a>
+      <a href="#kwale">🌴 Kwale</a>
+    </div>
+
+    <section class="intro" style="margin-top:8px">
+      <strong>Conclusion:</strong>
+      <p class="muted">Kenya's coast offers diverse experiences: from tranquil beaches and vibrant marine life to centuries-old towns steeped in Swahili culture. Use the sample prices as a starting point — contact us for custom packages, seasonal deals, and group discounts.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>Ready to plan your coastal escape?</strong> Call  <a href="tel:+254728802945" style="color:inherit; text-decoration:underline">+254 728 802 945</a>  or email <a href="mailto:omarwajhudin@gmail.com" style="color:inherit; text-decoration:underline">omarwajhudin@gmail.com</a></p>
+    <p class="muted">Created and designed by Wajihudin Omar.</p>
+  </footer>
+</body>
+</html>
